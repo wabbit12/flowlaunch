@@ -144,8 +144,8 @@ export default function Pricing() {
             const isSelected = selectedPlan === plan.name;
 
             const cardClass = isSelected
-              ? "relative flex flex-col gap-4 rounded-2xl border border-sky-500/70 bg-gradient-to-b from-sky-50 to-white p-5 text-sm shadow-[0_18px_45px_rgba(56,189,248,0.25)] transition-all duration-200 cursor-pointer hover:-translate-y-0.5 hover:border-sky-500/80 hover:shadow-[0_20px_60px_rgba(56,189,248,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-              : "relative flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-sm shadow-sm transition-all duration-200 cursor-pointer hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400";
+              ? "relative flex h-full flex-col gap-4 rounded-2xl border border-sky-500/70 bg-gradient-to-b from-sky-50 to-white p-5 text-sm shadow-[0_18px_45px_rgba(56,189,248,0.25)] transition-all duration-200 cursor-pointer hover:-translate-y-0.5 hover:border-sky-500/80 hover:shadow-[0_20px_60px_rgba(56,189,248,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              : "relative flex h-full flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-sm shadow-sm transition-all duration-200 cursor-pointer hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400";
 
             const buttonClass =
               isSelected
@@ -181,29 +181,31 @@ export default function Pricing() {
                   </div>
                 ) : null}
 
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-900">{plan.name}</h3>
-                  <p className="text-xs text-slate-600">{plan.blurb}</p>
-                </div>
-
-                <div className="space-y-1">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-2xl font-semibold text-slate-900">${price}</span>
-                    <span className="text-xs text-slate-500">{period}</span>
+                <div className="flex flex-1 flex-col gap-3">
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-900">{plan.name}</h3>
+                    <p className="text-xs text-slate-600">{plan.blurb}</p>
                   </div>
-                  <p className="text-[11px] text-slate-500">
-                    {isYearly ? plan.yearlyNote : "Billed monthly. Cancel anytime."}
-                  </p>
-                </div>
 
-                <ul className="space-y-1.5 text-xs text-slate-600">
-                  {plan.features.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
+                  <div className="space-y-1">
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-2xl font-semibold text-slate-900">${price}</span>
+                      <span className="text-xs text-slate-500">{period}</span>
+                    </div>
+                    <p className="text-[11px] text-slate-500">
+                      {isYearly ? plan.yearlyNote : "Billed monthly. Cancel anytime."}
+                    </p>
+                  </div>
+
+                  <ul className="space-y-1.5 text-xs text-slate-600">
+                    {plan.features.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                </div>
 
                 <button
-                  className={buttonClass}
+                  className={`${buttonClass} mt-2`}
                   onClick={(e) => {
                     // Keep card selection behavior; CTA can be wired later.
                     e.stopPropagation();
