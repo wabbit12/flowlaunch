@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SaaS Analytics – Responsive UI Demo</title>
+    <!-- Tailwind CSS via CDN for quick, pure-frontend setup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['system-ui', 'ui-sans-serif', 'Inter', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="font-sans antialiased bg-slate-950 text-slate-100">
+    <!-- App shell -->
+    <div class="min-h-screen flex flex-col lg:flex-row">
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        class="bg-slate-900/90 border-b lg:border-b-0 lg:border-r border-slate-800/80 backdrop-blur sticky top-0 z-20 lg:relative flex-none w-full lg:w-64 transition-[width,transform] duration-300"
+      >
+        <div class="max-w-6xl mx-auto lg:mx-0 flex items-center justify-between lg:justify-start gap-4 px-4 py-3 lg:px-5">
+          <button
+            class="inline-flex items-center gap-2 text-brand-400 hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded px-1"
+            aria-label="SaaS Analytics Home"
+          >
+            <span
+              class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-brand-500 to-brand-700 shadow-lg shadow-brand-900/40"
+            >
+              <span class="text-lg font-black tracking-tight">S</span>
+            </span>
+            <span class="hidden sm:flex flex-col items-start leading-tight">
+              <span class="text-sm font-semibold tracking-tight">SaaS Analytics</span>
+              <span class="text-[11px] text-slate-400 uppercase tracking-[0.18em]"
+                >UI Demo</span
+              >
+            </span>
+          </button>
+
+          <!-- Mobile nav toggle -->
+          <button
+            id="nav-toggle"
+            class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/70 bg-slate-900/60 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+          >
+            <span class="sr-only">Open navigation</span>
+            <svg
+              id="nav-icon-open"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            >
+              <path d="M4 7h16M4 12h12M4 17h16" />
+            </svg>
+            <svg
+              id="nav-icon-close"
+              xmlns="http://www.w3.org/2000/svg"
+              class="hidden h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            >
+              <path d="M6 6l12 12M18 6l-12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav
+          id="nav-menu"
+          class="hidden lg:block border-t border-slate-800/70 lg:border-t-0 lg:pt-4"
+        >
+          <ul class="px-3 py-3 lg:px-3 lg:py-2 space-y-1 text-[13px]">
+            <li>
+              <button
+                data-view="marketing"
+                class="nav-link w-full inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-slate-300 hover:bg-slate-800 hover:text-white transition"
+              >
+                <span
+                  class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-slate-800 text-[13px]"
+                  >LP</span
+                >
+                <span class="flex flex-col items-start leading-tight">
+                  <span class="font-medium">Marketing Site</span>
+                  <span class="text-[11px] text-slate-400">Hero, features, pricing</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button
+                data-view="dashboard"
+                class="nav-link w-full inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-slate-300 hover:bg-slate-800 hover:text-white transition"
+              >
+                <span
+                  class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-slate-800 text-[13px]"
+                  >DB</span
+                >
+                <span class="flex flex-col items-start leading-tight">
+                  <span class="font-medium">Dashboard</span>
+                  <span class="text-[11px] text-slate-400">Analytics & tables</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button
+                data-view="settings"
+                class="nav-link w-full inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-slate-300 hover:bg-slate-800 hover:text-white transition"
+              >
+                <span
+                  class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-slate-800 text-[13px]"
+                  >ST</span
+                >
+                <span class="flex flex-col items-start leading-tight">
+                  <span class="font-medium">Settings</span>
+                  <span class="text-[11px] text-slate-400">Profile & preferences</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="hidden lg:flex flex-col gap-3 px-4 py-4 border-t border-slate-800/70 text-[12px]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-slate-400">Viewport preview</span>
+              <div class="inline-flex rounded-full bg-slate-900/90 border border-slate-700/80 p-0.5">
+                <button
+                  data-viewport="mobile"
+                  class="viewport-toggle px-2 h-6 rounded-full text-slate-300 hover:text-white text-[11px]"
+                >
+                  Mobile
+                </button>
+                <button
+                  data-viewport="tablet"
+                  class="viewport-toggle px-2 h-6 rounded-full text-slate-300 hover:text-white text-[11px]"
+                >
+                  Tablet
+                </button>
+                <button
+                  data-viewport="desktop"
+                  class="viewport-toggle px-2 h-6 rounded-full text-slate-100 bg-slate-700/80 text-[11px]"
+                >
+                  Desktop
+                </button>
+              </div>
+            </div>
+            <p class="text-slate-500 leading-snug">
+              Purely frontend UI demo for testing responsiveness, layout quality, and
+              micro‑interactions. No backend required.
+            </p>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main content area -->
+      <main class="flex-1 flex flex-col">
+        <!-- Top bar -->
+        <header
+          class="sticky top-0 z-10 bg-slate-950/90 border-b border-slate-900/80 backdrop-blur px-4 lg:px-8 py-3 flex items-center justify-between gap-3"
+        >
+          <div class="flex flex-col">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-slate-500"
+              >Responsive UI Demo</span
+            >
+            <div class="flex flex-wrap items-center gap-2 text-sm">
+              <span class="font-semibold text-slate-50">SaaS Analytics Frontend</span>
+              <span class="hidden sm:inline text-slate-500">•</span>
+              <span class="text-slate-400 hidden sm:inline">
+                Pixel-perfect, mobile‑first, pure frontend
+              </span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button
+              class="hidden sm:inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-300 hover:border-brand-500/70 hover:text-white hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            >
+              <span
+                class="h-5 w-5 rounded-full bg-gradient-to-tr from-brand-500/60 to-brand-700/70 flex items-center justify-center text-[11px]"
+              >
+                AI
+              </span>
+              <span>Built with Cursor + LLMs</span>
+            </button>
+            <button
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-800 bg-slate-900/70 hover:border-brand-500/70 hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 text-xs"
+              aria-label="User menu"
+            >
+              <span class="h-6 w-6 rounded-full bg-gradient-to-tr from-slate-600 to-slate-400 flex items-center justify-center text-[10px] font-semibold"
+                >W</span
+              >
+            </button>
+          </div>
+        </header>
+
+        <!-- Page container -->
+        <section class="flex-1 overflow-y-auto">
+          <!-- Marketing view -->
+          <div id="view-marketing" class="view active">
+            <div class="mx-auto max-w-6xl px-4 lg:px-8 py-10 lg:py-14 space-y-12">
+              <!-- Hero -->
+              <section class="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center">
+                <div class="space-y-6">
+                  <div class="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/5 px-2.5 py-1 text-xs text-brand-200">
+                    <span
+                      class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-500/90 text-[10px]"
+                      >UI</span
+                    >
+                    <span class="uppercase tracking-[0.18em] text-[10px] text-brand-100">
+                      Responsive Frontend Trial Project
+                    </span>
+                  </div>
+                  <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-50">
+                    Pixel-perfect <span class="text-brand-400">SaaS frontend</span> for any
+                    screen size.
+                  </h1>
+                  <p class="text-sm sm:text-base text-slate-400 max-w-xl leading-relaxed">
+                    A pure frontend implementation showcasing mobile‑first responsive layouts,
+                    component‑based styling, and attention to micro‑interactions. Designed for
+                    dashboards, marketing pages, and complex UI systems.
+                  </p>
+                  <div class="flex flex-wrap gap-3">
+                    <button
+                      class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-md shadow-brand-900/50 hover:bg-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                      data-view="dashboard"
+                    >
+                      View Dashboard Demo
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        class="h-4 w-4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M5 12h13M12 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                    <button
+                      class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
+                      data-scroll-target="#section-features"
+                    >
+                      Explore components
+                    </button>
+                  </div>
+                  <!-- Micro-details list -->
+                  <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4 text-[11px] text-slate-300">
+                    <div>
+                      <dt class="text-slate-500 mb-0.5 uppercase tracking-[0.14em]">
+                        Layout system
+                      </dt>
+                      <dd class="font-medium text-slate-100">Flexbox + CSS Grid</dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-500 mb-0.5 uppercase tracking-[0.14em]">
+                        Breakpoints
+                      </dt>
+                      <dd class="font-medium text-slate-100">XS → 2XL</dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-500 mb-0.5 uppercase tracking-[0.14em]">
+                        Styling
+                      </dt>
+                      <dd class="font-medium text-slate-100">Tailwind (componentized)</dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-500 mb-0.5 uppercase tracking-[0.14em]">
+                        Data
+                      </dt>
+                      <dd class="font-medium text-slate-100">Mock JSON only</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <!-- Hero preview card -->
+                <div
+                  class="relative rounded-2xl border border-slate-800/80 bg-gradient-to-b from-slate-900/80 to-slate-950/95 shadow-xl shadow-black/50 p-4 sm:p-5"
+                >
+                  <div
+                    class="absolute inset-x-10 -top-10 h-24 bg-brand-500/30 blur-3xl opacity-50 pointer-events-none"
+                  ></div>
+                  <div class="relative">
+                    <div
+                      class="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-950/90 px-3 py-2 mb-3"
+                    >
+                      <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                        <span
+                          class="h-5 w-5 rounded-full bg-gradient-to-tr from-brand-500 to-brand-700 flex items-center justify-center text-[9px] text-white"
+                          >W</span
+                        >
+                        <span class="font-medium text-slate-200">Frontend Trial</span>
+                        <span class="hidden sm:inline text-slate-500">/ dashboard</span>
+                      </div>
+                      <span class="inline-flex items-center gap-1 text-[10px] text-emerald-300">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Stable @ all breakpoints
+                      </span>
+                    </div>
+                    <!-- Simple fake dashboard thumbnail -->
+                    <div
+                      class="rounded-xl border border-slate-800/80 bg-slate-900/80 p-3 space-y-3"
+                    >
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="h-5 w-24 rounded bg-slate-700/80"></div>
+                        <div class="flex gap-1.5">
+                          <div class="h-5 w-8 rounded bg-slate-800/80"></div>
+                          <div class="h-5 w-8 rounded bg-slate-800/80"></div>
+                          <div class="h-5 w-8 rounded bg-brand-600/80"></div>
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-3 gap-2">
+                        <div class="h-16 rounded-lg bg-slate-800/80"></div>
+                        <div class="h-16 rounded-lg bg-slate-900/80"></div>
+                        <div class="h-16 rounded-lg bg-slate-800/80"></div>
+                      </div>
+                      <div class="grid grid-cols-2 gap-2">
+                        <div class="h-20 rounded-lg bg-slate-900/80"></div>
+                        <div class="h-20 rounded-lg bg-slate-900/80"></div>
+                      </div>
+                      <div class="h-7 w-3/4 rounded bg-slate-800/80"></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Features -->
+              <section id="section-features" class="space-y-6">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <h2 class="text-lg sm:text-xl font-semibold text-slate-50">
+                      Built for real-world QA and trials
+                    </h2>
+                    <p class="text-sm text-slate-400 max-w-2xl">
+                      Each section is designed to stress‑test layout stability, spacing, and
+                      component reusability across devices, just like you’d expect in production
+                      SaaS products.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 text-sm"
+                >
+                  <article
+                    class="group rounded-2xl border border-slate-800/80 bg-slate-950/70 p-4 sm:p-5 hover:border-brand-500/70 hover:bg-slate-900/80 transition"
+                  >
+                    <div class="flex items-start gap-3">
+                      <div
+                        class="mt-0.5 h-8 w-8 rounded-xl bg-brand-500/10 text-brand-300 flex items-center justify-center"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          class="h-4 w-4"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M3 3v5h5" />
+                          <path d="M3 11v10h10" />
+                          <path d="M21 3h-6a2 2 0 0 0-2 2v14" />
+                          <path d="M16 8l5 5" />
+                          <path d="M21 8l-5 5" />
+                        </svg>
+                      </div>
+                      <div class="space-y-1.5">
+                        <h3 class="font-semibold text-slate-50">Mobile‑first layout system</h3>
+                        <p class="text-slate-400">
+                          Hero, feature grid, pricing, and dashboard all reflow gracefully from
+                          small to ultrawide using CSS Grid and Flexbox.
+                        </p>
+                        <ul class="flex flex-wrap gap-1.5 text-[11px] text-slate-400">
+                          <li class="inline-flex items-center gap-1">
+                            <span class="h-1 w-1 rounded-full bg-slate-500"></span>XS → 2XL
+                            breakpoints
+                          </li>
+                          <li class="inline-flex items-center gap-1">
+                            <span class="h-1 w-1 rounded-full bg-slate-500"></span>Stack / split
+                            layouts
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                  <article
+                    class="group rounded-2xl border border-slate-800/80 bg-slate-950/70 p-4 sm:p-5 hover:border-brand-500/70 hover:bg-slate-900/80 transition"
+                  >
+                    <div class="flex items-start gap-3">
+                      <div
+                        class="mt-0.5 h-8 w-8 rounded-xl bg-emerald-500/10 text-emerald-300 flex items-center justify-center"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          class="h-4 w-4"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <rect x="3" y="3" width="7" height="9" rx="1" />
+                          <rect x="14" y="3" width="7" height="5" rx="1" />
+                          <rect x="14" y="12" width="7" height="9" rx="1" />
+                          <rect x="3" y="15" width="7" height="6" rx="1" />
+                        </svg>
+                      </div>
+                      <div class="space-y-1.5">
+                        <h3 class="font-semibold text-slate-50">
+                          Component‑based Tailwind architecture
+                        </h3>
+                        <p class="text-slate-400">
+                          Button, card, badge, and layout primitives are reused across marketing,
+                          dashboard, and settings views.
+                        </p>
+                        <ul class="flex flex-wrap gap-1.5 text-[11px] text-slate-400">
+                          <li class="inline-flex items-center gap-1">
+                            <span class="h-1 w-1 rounded-full bg-slate-500"></span>Utility‑first
+                            with structure
+                          </li>
+                          <li class="inline-flex items-center gap-1">
+                            <span class="h-1 w-1 rounded-full bg-slate-500"></span>Conflict‑free
+                            styles
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                  <article
+                    class="group rounded-2xl border border-slate-800/80 bg-slate-950/70 p-4 sm:p-5 hover:border-brand-500/70 hover:bg-slate-900/80 transition"
+                  >
+                    <div class="flex items-start gap-3">
+                      <div
+                        class="mt-0.5 h-8 w-8 rounded-xl bg-amber-500/10 text-amber-300 flex items-center justify-center"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          class="h-4 w-4"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="12" cy="12" r="3" />
+                          <path d="M2 12h3" />
+                          <path d="M19 12h3" />
+                          <path d="M12 2v3" />
+                          <path d="M12 19v3" />
+                          <path d="m4.22 4.22 2.12 2.12" />
+                          <path d="m17.66 17.66 2.12 2.12" />
+                          <path d="m4.22 19.78 2.12-2.12" />
+                          <path d="m17.66 6.34 2.12-2.12" />
+                        </svg>
+                      </div>
+                      <div class="space-y-1.5">
+                        <h3 class="font-semibold text-slate-50">
+                          Micro‑interactions & focus states
+                        </h3>
+                        <p class="text-slate-400">
+                          Hover, active, and focus styles are tuned for both mouse and keyboard
+                          users, with subtle transitions to feel “alive”.
+                        </p>
+                        <ul class="flex flex-wrap gap-1.5 text-[11px] text-slate-400">
+                          <li class="inline-flex items-center gap-1">
+                            <span class="h-1 w-1 rounded-full bg-slate-500"></span>Focus rings
+                          </li>
+                          <li class="inline-flex items-center gap-1">
+                            <span class="h-1 w-1 rounded-full bg-slate-500"></span>Transitions
+                            tuned &lt; 200ms
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </section>
+
+              <!-- Pricing -->
+              <section class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div>
+                    <h2 class="text-lg sm:text-xl font-semibold text-slate-50">
+                      Pricing layout stress test
+                    </h2>
+                    <p class="text-sm text-slate-400 max-w-2xl">
+                      This responsive pricing grid flips between stacked cards on mobile and a
+                      three‑column comparison layout on desktop.
+                    </p>
+                  </div>
+                  <div class="inline-flex items-center gap-2 text-xs text-slate-400">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                    Layout stability: <span class="font-medium text-emerald-300">Verified</span>
+                  </div>
+                </div>
+                <div
+                  class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 text-sm"
+                >
+                  <article
+                    class="relative rounded-2xl border border-slate-800/80 bg-slate-950/80 p-5 flex flex-col"
+                  >
+                    <h3 class="text-sm font-semibold text-slate-50 mb-1.5">Starter</h3>
+                    <p class="text-xs text-slate-400 mb-4">
+                      Great for validating layouts and basic components.
+                    </p>
+                    <div class="flex items-baseline gap-1 mb-4">
+                      <span class="text-2xl font-semibold">$0</span>
+                      <span class="text-[11px] text-slate-500">Playground only</span>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 mb-4">
+                      <li class="flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
+                        1 responsive page
+                      </li>
+                      <li class="flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
+                        Basic buttons & forms
+                      </li>
+                    </ul>
+                    <button
+                      class="mt-auto inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
+                    >
+                      Use as template
+                    </button>
+                  </article>
+                  <article
+                    class="relative rounded-2xl border border-brand-500/80 bg-gradient-to-b from-slate-900 to-slate-950 p-5 flex flex-col shadow-[0_0_40px_rgba(37,99,235,0.35)]"
+                  >
+                    <div
+                      class="absolute -top-2 right-3 rounded-full bg-brand-500/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-50"
+                    >
+                      Recommended
+                    </div>
+                    <h3 class="text-sm font-semibold text-slate-50 mb-1.5">Trial Project</h3>
+                    <p class="text-xs text-slate-300 mb-4">
+                      Designed specifically to showcase skills for a two‑week frontend trial.
+                    </p>
+                    <div class="flex items-baseline gap-1 mb-4">
+                      <span class="text-2xl font-semibold">$0</span>
+                      <span class="text-[11px] text-slate-400">Your own time</span>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-100 mb-4">
+                      <li class="flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand-400"></span>
+                        Marketing + dashboard + settings
+                      </li>
+                      <li class="flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand-400"></span>
+                        Component-based Tailwind CSS
+                      </li>
+                      <li class="flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand-400"></span>
+                        Mock data, realistic UX flows
+                      </li>
+                    </ul>
+                    <button
+                      class="mt-auto inline-flex items-center justify-center rounded-lg bg-brand-600 px-3 py-2 text-xs font-medium text-white hover:bg-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                      data-view="dashboard"
+                    >
+                      Jump to dashboard demo
+                    </button>
+                  </article>
+                  <article
+                    class="relative rounded-2xl border border-slate-800/80 bg-slate-950/80 p-5 flex flex-col"
+                  >
+                    <h3 class="text-sm font-semibold text-slate-50 mb-1.5">System</h3>
+                    <p class="text-xs text-slate-400 mb-4">
+                      Extend this into a full design system with tokens and docs.
+                    </p>
+                    <div class="flex items-baseline gap-1 mb-4">
+                      <span class="text-2xl font-semibold">∞</span>
+                      <span class="text-[11px] text-slate-500">Components</span>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 mb-4">
+                      <li class="flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
+                        Tokens for spacing & type
+                      </li>
+                      <li class="flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
+                        Documented patterns
+                      </li>
+                    </ul>
+                    <button
+                      class="mt-auto inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
+                    >
+                      Extend into design system
+                    </button>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Dashboard view -->
+          <div id="view-dashboard" class="view hidden">
+            <div class="mx-auto max-w-6xl px-4 lg:px-8 py-8 lg:py-10 space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-lg sm:text-xl font-semibold text-slate-50">
+                    Product analytics overview
+                  </h2>
+                  <p class="text-sm text-slate-400">
+                    Responsive cards, charts, and tables with mock data only.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <button
+                    class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-slate-300 hover:border-brand-500/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                  >
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    Live mock data
+                  </button>
+                  <button
+                    class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-slate-300 hover:border-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
+                  >
+                    Last 30 days
+                  </button>
+                </div>
+              </div>
+
+              <!-- KPIs -->
+              <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 text-sm">
+                <div
+                  class="rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 flex flex-col gap-3"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-400">MRR</span>
+                    <span class="inline-flex items-center gap-1 text-[11px] text-emerald-300">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        class="h-3 w-3"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M3 17L9 11L13 15L21 7" />
+                        <path d="M14 7H21V14" />
+                      </svg>
+                      <span>+8.2%</span>
+                    </span>
+                  </div>
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-xl font-semibold text-slate-50">$24,780</span>
+                  </div>
+                  <div class="h-8 rounded-md bg-gradient-to-r from-emerald-500/20 via-emerald-400/10 to-transparent"></div>
+                </div>
+                <div
+                  class="rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 flex flex-col gap-3"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-400">Active customers</span>
+                    <span class="inline-flex items-center gap-1 text-[11px] text-emerald-300">
+                      ● <span>+2.4%</span>
+                    </span>
+                  </div>
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-xl font-semibold text-slate-50">1,284</span>
+                  </div>
+                  <div class="h-8 rounded-md bg-slate-900/80"></div>
+                </div>
+                <div
+                  class="rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 flex flex-col gap-3"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-400">Churn rate</span>
+                    <span class="inline-flex items-center gap-1 text-[11px] text-rose-300">
+                      ● <span>-0.3 pts</span>
+                    </span>
+                  </div>
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-xl font-semibold text-slate-50">3.1%</span>
+                  </div>
+                  <div class="h-8 rounded-md bg-slate-900/80"></div>
+                </div>
+                <div
+                  class="rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 flex flex-col gap-3"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-400">NPS</span>
+                    <span class="inline-flex items-center gap-1 text-[11px] text-emerald-300">
+                      ● <span>Stable</span>
+                    </span>
+                  </div>
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-xl font-semibold text-slate-50">46</span>
+                  </div>
+                  <div class="h-8 rounded-md bg-slate-900/80"></div>
+                </div>
+              </div>
+
+              <!-- Charts + table -->
+              <div class="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+                <section
+                  class="rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:p-5 space-y-4"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3 class="text-sm font-semibold text-slate-50">
+                        Revenue by plan (mock)
+                      </h3>
+                      <p class="text-xs text-slate-400">
+                        Layout‑only chart block (no real chart library).
+                      </p>
+                    </div>
+                    <div
+                      class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/80 px-2.5 py-1 text-[11px] text-slate-300"
+                    >
+                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                      <span>Mock data</span>
+                    </div>
+                  </div>
+                  <div
+                    class="relative h-48 sm:h-56 rounded-xl border border-slate-800/80 bg-gradient-to-b from-slate-900/90 to-slate-950/90 overflow-hidden"
+                  >
+                    <div class="absolute inset-0 grid grid-cols-4 text-[10px] text-slate-600">
+                      <div class="border-r border-slate-800/80"></div>
+                      <div class="border-r border-slate-800/80"></div>
+                      <div class="border-r border-slate-800/80"></div>
+                      <div></div>
+                    </div>
+                    <div class="absolute inset-x-0 bottom-8 flex items-end justify-around gap-4">
+                      <div class="w-6 sm:w-8 rounded-t-md bg-brand-500/70 h-20"></div>
+                      <div class="w-6 sm:w-8 rounded-t-md bg-emerald-500/70 h-32"></div>
+                      <div class="w-6 sm:w-8 rounded-t-md bg-amber-500/70 h-16"></div>
+                      <div class="w-6 sm:w-8 rounded-t-md bg-rose-500/70 h-10"></div>
+                    </div>
+                    <div class="absolute inset-x-0 bottom-2 flex justify-around text-[10px] text-slate-500">
+                      <span>Free</span>
+                      <span>Growth</span>
+                      <span>Scale</span>
+                      <span>Enterprise</span>
+                    </div>
+                  </div>
+                </section>
+                <section
+                  class="rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:p-5 space-y-3 text-xs"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-slate-50">
+                      Recent signups (mock)
+                    </h3>
+                    <button
+                      class="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-900/80 px-2.5 py-1 text-[11px] text-slate-300 hover:border-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
+                    >
+                      Export CSV
+                    </button>
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="min-w-full text-left align-middle">
+                      <thead class="text-[11px] uppercase tracking-[0.16em] text-slate-500">
+                        <tr>
+                          <th class="py-2 pr-4">User</th>
+                          <th class="py-2 pr-4">Plan</th>
+                          <th class="py-2 pr-4">Device</th>
+                          <th class="py-2">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody class="text-[12px]">
+                        <tr class="border-t border-slate-800/80">
+                          <td class="py-2.5 pr-4">
+                            <div class="flex items-center gap-2">
+                              <span
+                                class="h-6 w-6 rounded-full bg-gradient-to-tr from-slate-600 to-slate-400 flex items-center justify-center text-[10px]"
+                                >AL</span
+                              >
+                              <div class="flex flex-col">
+                                <span class="text-slate-100">Alex Lee</span>
+                                <span class="text-[11px] text-slate-500">alex@example.com</span>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="py-2.5 pr-4 text-slate-300">Growth</td>
+                          <td class="py-2.5 pr-4 text-slate-400">Desktop</td>
+                          <td class="py-2.5">
+                            <span
+                              class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300"
+                              >Active</span
+                            >
+                          </td>
+                        </tr>
+                        <tr class="border-t border-slate-800/80">
+                          <td class="py-2.5 pr-4">
+                            <div class="flex items-center gap-2">
+                              <span
+                                class="h-6 w-6 rounded-full bg-gradient-to-tr from-slate-600 to-slate-400 flex items-center justify-center text-[10px]"
+                                >JM</span
+                              >
+                              <div class="flex flex-col">
+                                <span class="text-slate-100">Jamie Moore</span>
+                                <span class="text-[11px] text-slate-500">jamie@example.com</span>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="py-2.5 pr-4 text-slate-300">Scale</td>
+                          <td class="py-2.5 pr-4 text-slate-400">Tablet</td>
+                          <td class="py-2.5">
+                            <span
+                              class="inline-flex items-center rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-300"
+                              >Trialing</span
+                            >
+                          </td>
+                        </tr>
+                        <tr class="border-t border-slate-800/80">
+                          <td class="py-2.5 pr-4">
+                            <div class="flex items-center gap-2">
+                              <span
+                                class="h-6 w-6 rounded-full bg-gradient-to-tr from-slate-600 to-slate-400 flex items-center justify-center text-[10px]"
+                                >SR</span
+                              >
+                              <div class="flex flex-col">
+                                <span class="text-slate-100">Sam Rivera</span>
+                                <span class="text-[11px] text-slate-500">sam@example.com</span>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="py-2.5 pr-4 text-slate-300">Free</td>
+                          <td class="py-2.5 pr-4 text-slate-400">Mobile</td>
+                          <td class="py-2.5">
+                            <span
+                              class="inline-flex items-center rounded-full bg-slate-700/60 px-2 py-0.5 text-[11px] text-slate-200"
+                              >Cold</span
+                            >
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Activity list -->
+              <section
+                class="rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:p-5 space-y-3 text-xs"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-semibold text-slate-50">Recent activity (mock)</h3>
+                  <button
+                    class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/80 px-2.5 py-1 text-[11px] text-slate-300 hover:border-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
+                  >
+                    See all
+                  </button>
+                </div>
+                <ul class="space-y-2.5">
+                  <li class="flex items-start gap-3">
+                    <span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    <div class="flex-1">
+                      <p class="text-slate-200">
+                        New responsive layout test completed on <span class="font-medium">iPhone
+                        15 Pro Max</span>.
+                      </p>
+                      <p class="text-[11px] text-slate-500">Just now • Safari • 430×932</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-1 h-1.5 w-1.5 rounded-full bg-brand-400"></span>
+                    <div class="flex-1">
+                      <p class="text-slate-200">
+                        Dashboard grid verified on <span class="font-medium">1440px</span> desktop
+                        breakpoint.
+                      </p>
+                      <p class="text-[11px] text-slate-500">8 min ago • Chrome</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-1 h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+                    <div class="flex-1">
+                      <p class="text-slate-200">
+                        Table overflow behavior checked on <span class="font-medium">320px</span>
+                        width.
+                      </p>
+                      <p class="text-[11px] text-slate-500">18 min ago • Edge</p>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <!-- Settings view -->
+          <div id="view-settings" class="view hidden">
+            <div class="mx-auto max-w-3xl px-4 lg:px-8 py-8 lg:py-10 space-y-6">
+              <div class="space-y-1.5">
+                <h2 class="text-lg sm:text-xl font-semibold text-slate-50">
+                  Profile & preferences
+                </h2>
+                <p class="text-sm text-slate-400">
+                  A simple form layout to demonstrate spacing, labels, and micro‑interactions for
+                  inputs and toggles.
+                </p>
+              </div>
+              <form
+                class="space-y-6 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:p-6 text-sm"
+              >
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div class="space-y-1.5">
+                    <label for="name" class="block text-xs font-medium text-slate-300"
+                      >Full name</label
+                    >
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      class="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:border-brand-500"
+                      placeholder="Wabbit Dev"
+                    />
+                  </div>
+                  <div class="space-y-1.5">
+                    <label for="role" class="block text-xs font-medium text-slate-300"
+                      >Role</label
+                    >
+                    <input
+                      id="role"
+                      name="role"
+                      type="text"
+                      class="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:border-brand-500"
+                      placeholder="Senior Frontend / UI Engineer"
+                    />
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <label for="email" class="block text-xs font-medium text-slate-300"
+                    >Email address</label
+                  >
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    class="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:border-brand-500"
+                    placeholder="you@example.com"
+                  />
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div class="space-y-1.5">
+                    <label for="timezone" class="block text-xs font-medium text-slate-300"
+                      >Timezone</label
+                    >
+                    <select
+                      id="timezone"
+                      name="timezone"
+                      class="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:border-brand-500"
+                    >
+                      <option>GMT+8 – Manila</option>
+                      <option>GMT+1 – Berlin</option>
+                      <option>GMT-5 – New York</option>
+                    </select>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label for="theme" class="block text-xs font-medium text-slate-300"
+                      >Theme</label
+                    >
+                    <select
+                      id="theme"
+                      name="theme"
+                      class="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:border-brand-500"
+                    >
+                      <option>Match system (dark)</option>
+                      <option>Always dark</option>
+                      <option>Always light</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  <p class="text-xs font-medium text-slate-300 uppercase tracking-[0.16em]">
+                    Notifications
+                  </p>
+                  <div class="space-y-2">
+                    <label
+                      class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2.5"
+                    >
+                      <div class="flex flex-col">
+                        <span class="text-xs font-medium text-slate-200">Product updates</span>
+                        <span class="text-[11px] text-slate-500"
+                          >Release notes, new UI components, and patterns.</span
+                        >
+                      </div>
+                      <button
+                        type="button"
+                        class="toggle inline-flex h-5 w-9 items-center rounded-full border border-slate-700 bg-slate-900/80 px-0.5 transition-colors data-[state=on]:bg-brand-500 data-[state=on]:border-brand-400"
+                        data-state="on"
+                      >
+                        <span
+                          class="toggle-knob inline-block h-4 w-4 rounded-full bg-slate-300 shadow-sm translate-x-4 transition-transform"
+                        ></span>
+                      </button>
+                    </label>
+                    <label
+                      class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2.5"
+                    >
+                      <div class="flex flex-col">
+                        <span class="text-xs font-medium text-slate-200">Trial reminders</span>
+                        <span class="text-[11px] text-slate-500"
+                          >Deadlines and status for assessment periods.</span
+                        >
+                      </div>
+                      <button
+                        type="button"
+                        class="toggle inline-flex h-5 w-9 items-center rounded-full border border-slate-700 bg-slate-900/80 px-0.5 transition-colors"
+                        data-state="off"
+                      >
+                        <span
+                          class="toggle-knob inline-block h-4 w-4 rounded-full bg-slate-300 shadow-sm translate-x-0 transition-transform"
+                        ></span>
+                      </button>
+                    </label>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-900">
+                  <p class="text-[11px] text-slate-500">
+                    This form does not persist anywhere. It exists purely to showcase structure and
+                    interactions.
+                  </p>
+                  <div class="flex gap-2 text-xs">
+                    <button
+                      type="button"
+                      class="inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 text-slate-200 hover:border-slate-500 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
+                    >
+                      Reset
+                    </button>
+                    <button
+                      type="button"
+                      class="inline-flex items-center justify-center rounded-lg bg-brand-600 px-3 py-2 text-slate-50 hover:bg-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                    >
+                      Simulate save
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Simple interactivity for view switching & toggles -->
+    <script>
+      (function () {
+        const views = {
+          marketing: document.getElementById('view-marketing'),
+          dashboard: document.getElementById('view-dashboard'),
+          settings: document.getElementById('view-settings'),
+        };
+
+        const navButtons = document.querySelectorAll('[data-view]');
+
+        function setActiveView(view) {
+          Object.entries(views).forEach(([key, el]) => {
+            if (!el) return;
+            if (key === view) {
+              el.classList.remove('hidden');
+              el.classList.add('active');
+            } else {
+              el.classList.add('hidden');
+              el.classList.remove('active');
+            }
+          });
+
+          navButtons.forEach((btn) => {
+            const target = btn.getAttribute('data-view');
+            if (target === view) {
+              btn.classList.add(
+                'bg-slate-800',
+                'text-white',
+                'border',
+                'border-slate-700'
+              );
+            } else {
+              btn.classList.remove(
+                'bg-slate-800',
+                'text-white',
+                'border',
+                'border-slate-700'
+              );
+            }
+          });
+        }
+
+        navButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-view');
+            if (!target) return;
+            setActiveView(target);
+          });
+        });
+
+        // Smooth scroll for marketing page buttons
+        document
+          .querySelectorAll('[data-scroll-target]')
+          .forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const selector = btn.getAttribute('data-scroll-target');
+              const target = selector && document.querySelector(selector);
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            });
+          });
+
+        // Sidebar nav toggle (mobile)
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const iconOpen = document.getElementById('nav-icon-open');
+        const iconClose = document.getElementById('nav-icon-close');
+
+        if (navToggle && navMenu) {
+          navToggle.addEventListener('click', () => {
+            const isOpen = navMenu.classList.contains('hidden') === false;
+            if (isOpen) {
+              navMenu.classList.add('hidden');
+              iconOpen.classList.remove('hidden');
+              iconClose.classList.add('hidden');
+              navToggle.setAttribute('aria-expanded', 'false');
+            } else {
+              navMenu.classList.remove('hidden');
+              iconOpen.classList.add('hidden');
+              iconClose.classList.remove('hidden');
+              navToggle.setAttribute('aria-expanded', 'true');
+            }
+          });
+        }
+
+        // Simple toggle switches in settings
+        document.querySelectorAll('.toggle').forEach((toggle) => {
+          toggle.addEventListener('click', () => {
+            const state = toggle.getAttribute('data-state') === 'on';
+            const knob = toggle.querySelector('.toggle-knob');
+            if (!knob) return;
+
+            if (state) {
+              toggle.setAttribute('data-state', 'off');
+              toggle.classList.remove(
+                'bg-brand-500',
+                'border-brand-400'
+              );
+              knob.classList.remove('translate-x-4');
+              knob.classList.add('translate-x-0');
+            } else {
+              toggle.setAttribute('data-state', 'on');
+              toggle.classList.add('bg-brand-500', 'border-brand-400');
+              knob.classList.remove('translate-x-0');
+              knob.classList.add('translate-x-4');
+            }
+          });
+        });
+
+        // Initialize default view
+        setActiveView('marketing');
+      })();
+    </script>
+  </body>
+  </html>
+

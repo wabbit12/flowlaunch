@@ -1,0 +1,32 @@
+{
+  "name": "flowlaunch-landing",
+  "version": "1.0.0",
+  "description": "FlowLaunch – AI-powered funnel landing page, built as a responsive marketing/landing demo for portfolio use.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "keywords": [
+    "landing-page",
+    "nextjs",
+    "tailwindcss",
+    "responsive",
+    "portfolio"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "autoprefixer": "^10.4.24",
+    "next": "^16.1.6",
+    "postcss": "^8.5.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.18"
+  }
+}
