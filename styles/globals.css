@@ -14,3 +14,54 @@ body {
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-in-up {
+    animation: fade-in-up 600ms ease-out both;
+  }
+
+  .animate-fade-in-up-delayed {
+    animation: fade-in-up 700ms ease-out both;
+    animation-delay: 80ms;
+  }
+
+  .animate-fade-in-soft {
+    animation: fade-in-soft 500ms ease-out both;
+  }
+
+  .animate-float-soft {
+    animation: float-soft 6s ease-in-out infinite;
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-soft {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+

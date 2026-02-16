@@ -23,7 +23,7 @@ export default function Faq() {
       id="faq"
       className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12 lg:py-14"
     >
-      <div className="mx-auto max-w-4xl px-4 lg:px-6">
+      <div className="mx-auto max-w-4xl px-4 lg:px-6 animate-fade-in-soft">
         <div className="space-y-2 text-center">
           <h2 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
             Questions you might have.

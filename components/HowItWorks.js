@@ -27,7 +27,7 @@ export default function HowItWorks() {
       id="how-it-works"
       className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12 lg:py-14"
     >
-      <div className="mx-auto max-w-6xl px-4 lg:px-6">
+      <div className="mx-auto max-w-6xl px-4 lg:px-6 animate-fade-in-soft">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
             <h2 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">

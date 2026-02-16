@@ -1,9 +1,15 @@
 import Image from "next/image";
+import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
     <section className="border-b border-slate-200 bg-gradient-to-b from-white to-sky-50/60">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-12 lg:flex-row lg:items-center lg:py-16">
+      <motion.div
+        className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-12 lg:flex-row lg:items-center lg:py-16"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      >
         <div className="max-w-xl space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full border border-sky-100 bg-sky-50 px-2.5 py-1 text-[11px] font-medium text-sky-700">
             <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-sky-500 text-[9px] text-white">
@@ -54,9 +60,22 @@ export default function Hero() {
             </div>
           </dl>
         </div>
-        <div className="relative flex-1">
-          <div className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-tr from-sky-200/70 via-indigo-100/60 to-white blur-3xl" />
-          <div className="relative mx-auto w-full max-w-md rounded-[1.75rem] border border-slate-200 bg-white p-4 shadow-[0_18px_60px_rgba(15,23,42,0.09)]">
+        <motion.div
+          className="relative flex-1"
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <motion.div
+            className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-tr from-sky-200/70 via-indigo-100/60 to-white blur-3xl"
+            animate={{ opacity: [0.5, 0.9, 0.6], y: [0, -4, 0] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="relative mx-auto w-full max-w-md rounded-[1.75rem] border border-slate-200 bg-white p-4 shadow-[0_18px_60px_rgba(15,23,42,0.09)]"
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+          >
             <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2">
               <div className="flex items-center gap-2">
                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-[11px] font-semibold text-white">
@@ -76,7 +95,12 @@ export default function Hero() {
                 Live preview
               </span>
             </div>
-            <div className="mt-4 space-y-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3">
+            <motion.div
+              className="mt-4 space-y-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+            >
               <div className="space-y-1">
                 <p className="text-sm font-semibold leading-tight text-slate-900">
                   Feel calmer in 10 minutes a day — without forcing “perfect” habits.
@@ -208,10 +232,10 @@ export default function Hero() {
                 <span>“We built our first profitable funnel in a weekend.”</span>
                 <span className="font-semibold text-slate-900">— Luma Studio</span>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
+            </motion.div>
+          </motion.div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

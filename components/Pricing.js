@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { motion } from "framer-motion";
 
 export default function Pricing() {
   const [billing, setBilling] = useState("monthly"); // "monthly" | "yearly"
@@ -51,7 +52,13 @@ export default function Pricing() {
       id="pricing"
       className="border-b border-slate-200 bg-white py-10 sm:py-12 lg:py-14"
     >
-      <div className="mx-auto max-w-6xl px-4 lg:px-6">
+      <motion.div
+        className="mx-auto max-w-6xl px-4 lg:px-6"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.55, ease: [0.19, 1, 0.22, 1] }}
+      >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
             <h2 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
@@ -146,9 +153,12 @@ export default function Pricing() {
                 : "mt-2 inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm hover:bg-slate-50";
 
             return (
-              <article
+              <motion.article
                 key={plan.name}
                 className={cardClass}
+                layout
+                whileHover={{ y: -6, scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
                 role="button"
                 tabIndex={0}
                 aria-pressed={isSelected}
@@ -202,11 +212,11 @@ export default function Pricing() {
                 >
                   {plan.cta}
                 </button>
-              </article>
+              </motion.article>
             );
           })}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
