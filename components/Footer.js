@@ -1,11 +1,16 @@
+import Logo from "@/components/Logo";
+
 export default function Footer() {
   return (
     <footer className="bg-ink py-12 text-sm text-white/65">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:grid-cols-2 lg:grid-cols-4 lg:px-6">
         <div className="sm:col-span-2 lg:col-span-1">
-          <p className="font-display text-lg font-semibold tracking-tight text-white">
-            FlowLaunch
-          </p>
+          <a href="#top" className="inline-flex items-center gap-2.5 cursor-pointer">
+            <Logo className="h-8 w-8" variant="dark" />
+            <span className="font-display text-lg font-semibold tracking-tight text-white">
+              FlowLaunch
+            </span>
+          </a>
           <p className="mt-3 max-w-xs leading-relaxed">
             AI funnel studio for creators and SaaS teams who need conversion-ready
             pages without a design bottleneck.

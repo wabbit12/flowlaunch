@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Logo from "@/components/Logo";
 
 const links = [
   { href: "#product", label: "Product" },
@@ -29,9 +30,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 lg:px-6">
         <a href="#top" className="group flex items-center gap-2.5 cursor-pointer">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-sm font-bold tracking-tight text-white transition-transform duration-200 group-hover:scale-[1.03]">
-            FL
-          </span>
+          <Logo className="h-9 w-9 transition-transform duration-200 group-hover:scale-[1.03]" />
           <span className="font-display text-base font-semibold tracking-tight text-ink">
             FlowLaunch
           </span>
