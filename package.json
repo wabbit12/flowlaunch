@@ -1,7 +1,7 @@
 {
   "name": "flowlaunch-landing",
   "version": "1.0.0",
-  "description": "FlowLaunch – AI-powered funnel landing page, built as a responsive marketing/landing demo for portfolio use.",
+  "description": "FlowLaunch — AI-powered funnel studio marketing site for creators and SaaS teams.",
   "main": "index.js",
   "scripts": {
     "dev": "next dev",

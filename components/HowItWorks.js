@@ -1,70 +1,77 @@
+import { motion, useReducedMotion } from "framer-motion";
+
+const steps = [
+  {
+    step: "01",
+    title: "Describe the offer",
+    body: "Audience, problem, promise, price, and proof points. Plain language is enough — FlowLaunch maps it into page sections automatically.",
+  },
+  {
+    step: "02",
+    title: "Pick the funnel mode",
+    body: "Launch, evergreen, waitlist, or live workshop. Each mode loads a narrative template and CTA pattern matched to that buyer journey.",
+  },
+  {
+    step: "03",
+    title: "Edit like a document",
+    body: "Rewrite any line, swap section order, and regenerate variants. Layout stays clean while you focus on the message.",
+  },
+  {
+    step: "04",
+    title: "Publish and measure",
+    body: "Connect your domain, turn on analytics, and run headline or CTA tests. Promote winners without leaving FlowLaunch.",
+  },
+];
+
 export default function HowItWorks() {
-  const steps = [
-    {
-      step: "01",
-      title: "Tell us what you're selling.",
-      body: "Describe your offer in simple language — who it's for, what problem it solves, and the outcome you promise.",
-    },
-    {
-      step: "02",
-      title: "Choose your funnel angle.",
-      body: "Pick from narrative templates like Launch, Evergreen, or Live Event, each tuned for different buyer journeys.",
-    },
-    {
-      step: "03",
-      title: "Generate and fine‑tune your page.",
-      body: "FlowLaunch drafts headlines, body copy, sections, and CTAs. You edit like a doc while we keep the layout clean.",
-    },
-    {
-      step: "04",
-      title: "Publish and measure in one click.",
-      body: "Ship to your domain, track key metrics, and spin up A/B variants without touching a line of code.",
-    },
-  ];
+  const reduceMotion = useReducedMotion();
 
   return (
     <section
       id="how-it-works"
-      className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12 lg:py-14"
+      className="border-b border-border bg-surface py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 lg:px-6 animate-fade-in-soft">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2">
-            <h2 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
-              From blank page to booked‑out calendar in four steps.
-            </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-slate-600">
-              FlowLaunch pairs AI suggestions with a clean, opinionated layout system so you
-              can stay focused on your message instead of wrestling CSS.
-            </p>
-          </div>
-          <div className="text-xs text-slate-500">
-            <span className="font-semibold text-slate-700">Built for solo teams</span>
-            <span> · No designer or developer required</span>
-          </div>
+      <div className="mx-auto max-w-6xl px-4 lg:px-6">
+        <div className="max-w-2xl space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+            How it works
+          </p>
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Four steps from blank brief to booked calendar.
+          </h2>
+          <p className="text-base leading-relaxed text-muted-fg">
+            Opinionated defaults keep you moving. You stay in control of voice,
+            offer details, and when something goes live.
+          </p>
         </div>
 
-        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm">
-          {steps.map((step) => (
-            <li
-              key={step.step}
-              className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {steps.map((item, index) => (
+            <motion.li
+              key={item.step}
+              className="relative"
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{
+                duration: 0.45,
+                delay: reduceMotion ? 0 : index * 0.06,
+                ease: [0.16, 1, 0.3, 1],
+              }}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                  Step {step.step}
-                </span>
-                <span className="h-6 w-6 rounded-full border border-slate-200 text-center text-[11px] leading-[22px] text-slate-600">
-                  {step.step}
-                </span>
-              </div>
-              <h3 className="text-sm font-semibold text-slate-900">{step.title}</h3>
-              <p className="text-xs leading-relaxed text-slate-600">{step.body}</p>
-            </li>
+              <span className="font-display text-4xl font-semibold tracking-tight text-teal/25">
+                {item.step}
+              </span>
+              <h3 className="mt-3 font-display text-lg font-semibold tracking-tight text-ink">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-fg">
+                {item.body}
+              </p>
+            </motion.li>
           ))}
         </ol>
       </div>
     </section>
   );
 }
-

@@ -1,51 +1,68 @@
-export default function Faq() {
-  const faqs = [
-    {
-      q: "Is FlowLaunch a real product?",
-      a: "For the purposes of this portfolio piece, FlowLaunch is a fictional product used to demonstrate frontend, UX, and copywriting skills. The layout and copy are structured exactly like production marketing sites.",
-    },
-    {
-      q: "Can I hook this landing page up to a real backend?",
-      a: "Yes. The page is built in Next.js and can consume any REST or GraphQL API. You could wire forms to your CRM, replace static pricing with live plans, or attach analytics in a few lines of code.",
-    },
-    {
-      q: "How does this demo showcase responsive behavior?",
-      a: "Every section uses a mobile‑first grid and flexbox system. Try resizing the viewport from 320px up to large desktop; cards, pricing, and layout all reflow without breaking the visual rhythm.",
-    },
-    {
-      q: "How was AI used to build this?",
-      a: "The code was written with the help of an AI‑assisted editor (Cursor) plus an LLM, then refined manually to ensure clean structure, readable class names, and predictable spacing scales.",
-    },
-  ];
+const faqs = [
+  {
+    q: "Who is FlowLaunch for?",
+    a: "Course creators, indie SaaS founders, and small growth teams who need to ship landing pages and offer funnels faster than a design sprint allows — without sacrificing structure or measurement.",
+  },
+  {
+    q: "What do I get during the free trial?",
+    a: "Full access to drafting, templates, analytics, and publishing for 14 days. You can connect a custom domain and run live traffic. No credit card is required to start.",
+  },
+  {
+    q: "Can I keep my existing brand fonts and colors?",
+    a: "Yes. Upload a brand kit — logo, colors, and preferred type — and FlowLaunch applies it across generated sections. Growth and Studio plans support shared kits for teams.",
+  },
+  {
+    q: "How does A/B testing work?",
+    a: "Create a variant on any headline or primary CTA, split traffic evenly, and watch conversion by source. On Growth and Studio you can auto-promote a winner after a confidence threshold.",
+  },
+  {
+    q: "Do you replace my website builder entirely?",
+    a: "FlowLaunch is optimized for offer pages and funnels — launch pages, waitlists, checkout intros, and post-purchase follow-ups. Many teams keep a main marketing site elsewhere and point campaign traffic here.",
+  },
+  {
+    q: "Can agencies use FlowLaunch for clients?",
+    a: "Studio includes client workspaces, approval flows, white-label publish links, and code export when you need to hand a page to an engineering team.",
+  },
+];
 
+export default function Faq() {
   return (
     <section
       id="faq"
-      className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12 lg:py-14"
+      className="border-b border-border bg-mist py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-4xl px-4 lg:px-6 animate-fade-in-soft">
-        <div className="space-y-2 text-center">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
-            Questions you might have.
+      <div className="mx-auto max-w-3xl px-4 lg:px-6">
+        <div className="space-y-3 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+            FAQ
+          </p>
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Answers before you start a trial.
           </h2>
-          <p className="text-sm text-slate-600">
-            If you&apos;re reviewing this as part of a hiring process, these answers are written
-            with you in mind.
+          <p className="text-base text-muted-fg">
+            Still unsure? Email support@flowlaunch.com — we typically reply
+            within one business day.
           </p>
         </div>
-        <div className="mt-6 space-y-4 text-sm">
+
+        <div className="mt-10 space-y-3">
           {faqs.map((item) => (
             <details
               key={item.q}
-              className="group rounded-2xl border border-slate-200 bg-white px-4 py-3"
+              className="group border-b border-border py-4 open:pb-5"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-left text-sm font-semibold text-slate-900">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-left font-display text-base font-semibold tracking-tight text-ink transition-colors duration-200 hover:text-teal">
                 <span>{item.q}</span>
-                <span className="shrink-0 text-xs text-slate-500 group-open:rotate-90">
-                  &rsaquo;
+                <span
+                  className="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-muted-fg transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
                 </span>
               </summary>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.a}</p>
+              <p className="mt-3 pr-10 text-sm leading-relaxed text-muted-fg">
+                {item.a}
+              </p>
             </details>
           ))}
         </div>
@@ -53,4 +70,3 @@ export default function Faq() {
     </section>
   );
 }
-
